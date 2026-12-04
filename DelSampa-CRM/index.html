@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#082442" />
+  <title>DelSampa • CRM & Mkt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #002244;
+      --navy: #082442;
+      --blue: #0b64c0;
+      --blue-hover: #09529e;
+      --amber: #f5a623;
+      --amber-soft: #fff8eb;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #14202e;
+      --muted: #5c6b7c;
+      --border: #dfe5ec;
+      --danger: #c62828;
+      --danger-soft: #fdecec;
+      --success: #1b7a43;
+      --success-soft: #e8f6ee;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(8, 36, 66, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #ffffff;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar .brand-title {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar .brand-sub {
+      font-size: 11px;
+      color: #c8d6e5;
+      margin-top: 2px;
+    }
+
+    .badge-amber {
+      background: var(--amber);
+      color: var(--navy-dark);
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-value {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #f5f8fb;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--navy-dark);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: #f6caca;
+      color: var(--danger);
+    }
+
+    .counter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--amber-soft);
+      border: 1px solid #f7d598;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter-num {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      min-width: 54px;
+      text-align: center;
+      color: var(--navy);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 6px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .check-text.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .search-input, .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .search-input:focus, .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: 2px solid rgba(11, 100, 192, 0.25);
+      border-color: var(--blue);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 6px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .lead-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .lead-card.overdue {
+      border-left-color: var(--danger);
+      background: #fffdfd;
+    }
+
+    .lead-card.today {
+      border-left-color: var(--amber);
+    }
+
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .lead-name {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .lead-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eaf2fb;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .status-pill.fechado {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.perdido {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .bant-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bant-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--muted);
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .bant-btn.on {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--amber);
+    }
+
+    .lead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .fab {
+      position: fixed;
+      right: 16px;
+      bottom: 76px;
+      z-index: 25;
+      background: var(--amber);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(8, 36, 66, 0.25);
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+      background: #eef5fc;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 20, 40, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 16px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f5c2c2;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: #e6ecf2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .script-body {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      white-space: pre-line;
+      margin: 8px 0 10px;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-title">DelSampa • CRM & Mkt</div>
+      <div class="brand-sub">Rotina diária, BANT e acompanhamento • (11) 97988-6196</div>
+    </div>
+    <span class="badge-amber" id="topDateBadge">HOJE</span>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: HOJE -->
+    <section id="view-hoje" class="view active">
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Retornos Hoje/Atraso</div>
+          <div class="kpi-value" id="kpiFollowups">0</div>
+          <div class="kpi-sub">Follow-ups pendentes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Convites LinkedIn</div>
+          <div class="kpi-value" id="kpiInvites">0/15</div>
+          <div class="kpi-sub">Meta diária</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Leads Ativos</div>
+          <div class="kpi-value" id="kpiActiveLeads">0</div>
+          <div class="kpi-sub">No funil aberto</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Checklist Hoje</div>
+          <div class="kpi-value" id="kpiCheck">0/0</div>
+          <div class="kpi-sub">Tarefas concluídas</div>
+        </div>
+      </div>
+
+      <div class="counter-box">
+        <div>
+          <div style="font-weight: 700; color: var(--navy); font-size: 13px;">Convites no LinkedIn hoje</div>
+          <div style="font-size: 11px; color: var(--muted);">Síndicos, administradoras, facilities e parceiros</div>
+        </div>
+        <div class="counter-controls">
+          <button class="btn btn-sm" type="button" onclick="stepInvites(-1)">-1</button>
+          <span class="counter-num" id="inviteCounterNum">0 / 15</span>
+          <button class="btn btn-sm btn-primary" type="button" onclick="stepInvites(1)">+1</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Follow-ups do dia e atrasados</h2>
+          <button class="btn btn-sm" type="button" onclick="switchTab('leads')">Ver todos</button>
+        </div>
+        <div id="todayFollowupsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Rotina diária (segunda a sexta)</h2>
+          <button class="btn btn-sm" type="button" onclick="resetChecklist('daily')">Resetar dia</button>
+        </div>
+        <div id="dailyChecklist"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Cadência semanal (LinkedIn, Google e revisão)</h2>
+          <button class="btn btn-sm" type="button" onclick="resetChecklist('weekly')">Resetar semana</button>
+        </div>
+        <div id="weeklyChecklist"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: LEADS -->
+    <section id="view-leads" class="view">
+      <div class="card" style="padding: 12px; margin-bottom: 10px;">
+        <input
+          type="text"
+          id="leadSearch"
+          class="search-input"
+          placeholder="Buscar por nome, condomínio, empresa ou serviço..."
+          oninput="renderLeads()"
+        />
+        <div class="filter-row" id="statusFilters"></div>
+      </div>
+      <div id="leadsList"></div>
+    </section>
+
+    <!-- ABA 3: MÉTRICAS -->
+    <section id="view-metricas" class="view">
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Fechado (R$)</div>
+          <div class="kpi-value" id="metClosedVal">R$ 0</div>
+          <div class="kpi-sub" id="metClosedCount">0 fechados</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pipeline Aberto</div>
+          <div class="kpi-value" id="metPipeVal">R$ 0</div>
+          <div class="kpi-sub">Valor estimado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taxa de Fechamento</div>
+          <div class="kpi-value" id="metConvRate">0%</div>
+          <div class="kpi-sub">Sobre total de leads</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avaliações Google</div>
+          <div class="kpi-value" id="metGoogleReviews">9</div>
+          <div class="kpi-sub">Meta inicial: 20+</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Leads por canal de origem</h2>
+        </div>
+        <div id="channelBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Registro rápido da semana</h2>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Convites enviados (semana)</label>
+            <input type="number" id="wkInvitesSent" class="field-input" min="0" oninput="saveMetrics()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Convites aceitos (semana)</label>
+            <input type="number" id="wkInvitesAccepted" class="field-input" min="0" oninput="saveMetrics()" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Total de avaliações no Google</label>
+            <input type="number" id="wkGoogleReviews" class="field-input" min="0" oninput="saveMetrics()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Posts publicados (semana)</label>
+            <input type="number" id="wkPostsPublished" class="field-input" min="0" oninput="saveMetrics()" />
+          </div>
+        </div>
+        <div id="linkedinAlertBox" class="alert-box">
+          Taxa de aceite do LinkedIn abaixo de 20%. Vale ajustar a nota personalizada do convite ou deixar o título do perfil e o vínculo com a DelSampa Engenharia mais claros.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Backup e exportação</h2>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 0;">
+          Seus dados ficam salvos neste navegador. Exporte um backup antes de limpar dados do aparelho ou migrar para outro sistema.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="exportCSV()">Exportar Leads (CSV)</button>
+          <button class="btn btn-sm" type="button" onclick="exportJSON()">Baixar Backup (JSON)</button>
+          <label class="btn btn-sm" style="cursor: pointer;">
+            Importar JSON
+            <input type="file" accept=".json" style="display: none;" onchange="importJSON(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: SCRIPTS -->
+    <section id="view-scripts" class="view">
+      <div id="scriptsList"></div>
+    </section>
+  </main>
+
+  <button class="fab" type="button" onclick="openLeadModal()">+ Novo Lead</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="hoje" type="button" onclick="switchTab('hoje')">
+      <span>Hoje</span>
+    </button>
+    <button class="nav-btn" data-tab="leads" type="button" onclick="switchTab('leads')">
+      <span>Leads</span>
+    </button>
+    <button class="nav-btn" data-tab="metricas" type="button" onclick="switchTab('metricas')">
+      <span>Métricas</span>
+    </button>
+    <button class="nav-btn" data-tab="scripts" type="button" onclick="switchTab('scripts')">
+      <span>Scripts</span>
+    </button>
+  </nav>
+
+  <!-- MODAL NOVO / EDITAR LEAD -->
+  <div class="modal-backdrop" id="leadModal">
+    <div class="modal-panel">
+      <div class="card-header">
+        <h2 class="card-title" id="modalTitle">Novo Lead</h2>
+        <button class="btn btn-sm" type="button" onclick="closeLeadModal()">Fechar</button>
+      </div>
+      <form id="leadForm" onsubmit="saveLead(event)">
+        <input type="hidden" id="leadId" />
+        <div class="form-group">
+          <label class="form-label">Nome do contato / síndico / gestor *</label>
+          <input type="text" id="leadName" class="field-input" required placeholder="Ex.: Carlos Henrique" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Condomínio / Empresa</label>
+            <input type="text" id="leadCompany" class="field-input" placeholder="Ex.: Cond. Parque das Flores" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp (somente DDD + número)</label>
+            <input type="tel" id="leadPhone" class="field-input" placeholder="11999999999" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Canal de origem</label>
+            <select id="leadChannel" class="field-select">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Google Meu Negócio">Google Meu Negócio</option>
+              <option value="Site / Blog">Site / Blog</option>
+              <option value="Boca a boca / Indicação">Boca a boca / Indicação</option>
+              <option value="Administradora / Cotação">Administradora / Cotação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Etapa do funil</label>
+            <select id="leadStatus" class="field-select">
+              <option value="Novo Contato">Novo Contato</option>
+              <option value="Qualificando BANT">Qualificando BANT</option>
+              <option value="Orçamento Enviado">Orçamento Enviado</option>
+              <option value="Aguardando Prazo">Aguardando Prazo</option>
+              <option value="Fechado">Fechado</option>
+              <option value="Perdido">Perdido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Serviço / Dor principal</label>
+            <input type="text" id="leadService" class="field-input" placeholder="Ex.: Laudo SPDA / AVCB / QDC" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Valor estimado (R$)</label>
+            <input type="number" id="leadValue" class="field-input" min="0" step="50" placeholder="0" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Próximo retorno (data)</label>
+            <input type="date" id="leadNextDate" class="field-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qualificação BANT</label>
+            <div class="bant-row" style="margin-top: 2px;">
+              <button type="button" class="bant-btn" data-bant="B" title="Budget (Orçamento/Verba)" onclick="toggleFormBant('B')">B</button>
+              <button type="button" class="bant-btn" data-bant="A" title="Authority (Autoridade/Decisor)" onclick="toggleFormBant('A')">A</button>
+              <button type="button" class="bant-btn" data-bant="N" title="Need (Necessidade real)" onclick="toggleFormBant('N')">N</button>
+              <button type="button" class="bant-btn" data-bant="T" title="Timing (Prazo/Urgência)" onclick="toggleFormBant('T')">T</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Observações (prazo de vencimento, assembleia, janela de fim de semana)</label>
+          <textarea id="leadNotes" class="field-textarea" rows="2" placeholder="Ex.: AVCB vence em 45 dias; prefere visita no sábado."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn" onclick="closeLeadModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'delsampa_crm_v1';
+    const STATUS_LIST = [
+      'Todos',
+      'Novo Contato',
+      'Qualificando BANT',
+      'Orçamento Enviado',
+      'Aguardando Prazo',
+      'Fechado',
+      'Perdido'
+    ];
+
+    const DEFAULT_DAILY = [
+      { id: 'd1', text: 'Enviar 15 convites qualificados no LinkedIn (com nota curta, sem vender na 1ª msg)', done: false },
+      { id: 'd2', text: 'Responder mensagens e fazer 10 follow-ups no WhatsApp / LinkedIn / e-mail', done: false },
+      { id: 'd3', text: 'Fazer 5 comentários técnicos em posts do setor (NR-10, NBR 5410, SPDA, AVCB, Wallbox)', done: false },
+      { id: 'd4', text: 'Mapear 10 novos alvos (condomínios, administradoras ou parceiros) e registrar no app', done: false }
+    ];
+
+    const DEFAULT_WEEKLY = [
+      { id: 'w1', text: 'Publicar post técnico na Página da Empresa no LinkedIn (terça ou quinta)', done: false },
+      { id: 'w2', text: 'Convidar novas conexões do perfil pessoal para seguirem a página da DelSampa', done: false },
+      { id: 'w3', text: 'Publicar 1 post e subir 2 fotos reais de campo no Perfil da Empresa no Google', done: false },
+      { id: 'w4', text: 'Pedir avaliação no Google ao concluir serviços e revisar o funil/métricas', done: false }
+    ];
+
+    const SCRIPTS = [
+      {
+        title: 'Pós-aceite no LinkedIn (Síndicos e Administradoras)',
+        tag: 'LinkedIn • Relacionamento',
+        body: 'Olá, [Nome], obrigado por conectar! Vi sua atuação na gestão condominial aqui em SP. Na DelSampa Engenharia focamos em manutenção elétrica, quadros, SPDA/AVCB e atendimento planejado aos finais de semana sem travar a rotina do prédio. Hoje o condomínio tem alguma demanda ou vencimento de laudo/inspeção no radar?'
+      },
+      {
+        title: 'Triagem Rápida no WhatsApp (BANT Natural)',
+        tag: 'WhatsApp • Qualificação',
+        body: 'Olá, [Nome]! Aqui é da DelSampa Engenharia. Para te passar um direcionamento objetivo, me confirma rapidinho:\n1. É para condomínio, comércio, indústria ou residência?\n2. Qual o problema ou serviço principal hoje?\n3. Existe algum prazo ou vencimento específico (como AVCB, laudo ou reforma)?'
+      },
+      {
+        title: 'Diferencial de Fim de Semana (Sem Parar a Rotina)',
+        tag: 'WhatsApp / E-mail • Objeção de Parada',
+        body: 'Um ponto que costuma travar intervenções elétricas é desligar a energia durante o expediente ou atrapalhar a rotina do local. Estruturamos nosso atendimento com programação aos finais de semana e execução limpa para reduzir o impacto operacional.'
+      },
+      {
+        title: 'Follow-up de Orçamento ou Prazo Futuro',
+        tag: 'Follow-up • Retorno',
+        body: 'Olá, [Nome], tudo bem? Passando para retomar nosso assunto sobre [serviço/condomínio]. Conseguiu alinhar com a administração/conselho ou o prazo de vocês mudou para as próximas semanas? Se precisar ajustar algum ponto do escopo, me avisa por aqui.'
+      },
+      {
+        title: 'Pedido de Avaliação no Google Pós-Serviço',
+        tag: 'Google • Reputação',
+        body: 'Olá, [Nome]! Foi um prazer atender vocês pela DelSampa Engenharia. Se puder deixar um comentário rápido sobre como foi o atendimento e a execução, ajuda muito outros gestores e clientes da região a encontrarem nosso trabalho: https://search.google.com/local/writereview?placeid=ChIJgf5QZrqQpoARzDptsSDchL8'
+      }
+    ];
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function addDaysISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function defaultState() {
+      return {
+        lastDate: todayISO(),
+        invitesToday: 0,
+        dailyChecklist: DEFAULT_DAILY.map(x => ({ ...x })),
+        weeklyChecklist: DEFAULT_WEEKLY.map(x => ({ ...x })),
+        activeStatusFilter: 'Todos',
+        formBant: [],
+        metrics: {
+          invitesSent: 0,
+          invitesAccepted: 0,
+          googleReviews: 9,
+          postsPublished: 0
+        },
+        leads: [
+          {
+            id: 'l1',
+            name: 'Roberto Almeida',
+            company: 'Cond. Residencial Bosque SP',
+            phone: '11988887777',
+            channel: 'LinkedIn',
+            status: 'Qualificando BANT',
+            service: 'Estudo de carga Wallbox e quadro',
+            value: 3500,
+            nextDate: todayISO(),
+            bant: ['N', 'A'],
+            notes: 'Síndico profissional; quer apresentar na próxima reunião.'
+          },
+          {
+            id: 'l2',
+            name: 'Patrícia Mendes',
+            company: 'Galpão Logístico Arujá',
+            phone: '11977776666',
+            channel: 'Google Meu Negócio',
+            status: 'Orçamento Enviado',
+            service: 'Adequação painel e inspeção fim de semana',
+            value: 6800,
+            nextDate: addDaysISO(2),
+            bant: ['B', 'A', 'N', 'T'],
+            notes: 'Precisa executar no sábado para não parar expedição.'
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const merged = {
+          ...base,
+          ...parsed,
+          metrics: { ...base.metrics, ...(parsed.metrics || {}) },
+          dailyChecklist: Array.isArray(parsed.dailyChecklist) && parsed.dailyChecklist.length
+            ? parsed.dailyChecklist
+            : base.dailyChecklist,
+          weeklyChecklist: Array.isArray(parsed.weeklyChecklist) && parsed.weeklyChecklist.length
+            ? parsed.weeklyChecklist
+            : base.weeklyChecklist,
+          leads: Array.isArray(parsed.leads) ? parsed.leads : base.leads
+        };
+        if (merged.lastDate !== todayISO()) {
+          merged.lastDate = todayISO();
+          merged.invitesToday = 0;
+          merged.dailyChecklist = merged.dailyChecklist.map(item => ({ ...item, done: false }));
+        }
+        return merged;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function persist() {
+      state.lastDate = todayISO();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      renderAll();
+    }
+
+    function stepInvites(delta) {
+      state.invitesToday = Math.max(0, state.invitesToday + delta);
+      persist();
+      renderToday();
+    }
+
+    function toggleCheck(listKey, id) {
+      const list = listKey === 'daily' ? state.dailyChecklist : state.weeklyChecklist;
+      const item = list.find(x => x.id === id);
+      if (item) item.done = !item.done;
+      persist();
+      renderToday();
+    }
+
+    function resetChecklist(listKey) {
+      if (listKey === 'daily') {
+        state.dailyChecklist = state.dailyChecklist.map(x => ({ ...x, done: false }));
+      } else {
+        state.weeklyChecklist = state.weeklyChecklist.map(x => ({ ...x, done: false }));
+      }
+      persist();
+      renderToday();
+      showToast('Checklist resetado');
+    }
+
+    function snoozeLead(id, days) {
+      const lead = state.leads.find(l => l.id === id);
+      if (!lead) return;
+      const base = new Date();
+      base.setDate(base.getDate() + days);
+      const off = base.getTimezoneOffset();
+      lead.nextDate = new Date(base.getTime() - off * 60000).toISOString().slice(0, 10);
+      persist();
+      renderAll();
+      showToast(`Retorno adiado em +${days}d`);
+    }
+
+    function toggleLeadBant(id, letter) {
+      const lead = state.leads.find(l => l.id === id);
+      if (!lead) return;
+      lead.bant = Array.isArray(lead.bant) ? lead.bant : [];
+      const idx = lead.bant.indexOf(letter);
+      if (idx >= 0) lead.bant.splice(idx, 1);
+      else lead.bant.push(letter);
+      persist();
+      renderLeads();
+    }
+
+    function deleteLead(id) {
+      state.leads = state.leads.filter(l => l.id !== id);
+      persist();
+      renderAll();
+      showToast('Lead removido');
+    }
+
+    function openLeadModal(leadId = null) {
+      const form = document.getElementById('leadForm');
+      form.reset();
+      document.getElementById('leadId').value = '';
+      document.getElementById('leadNextDate').value = todayISO();
+      state.formBant = [];
+
+      if (leadId) {
+        const lead = state.leads.find(l => l.id === leadId);
+        if (lead) {
+          document.getElementById('modalTitle').textContent = 'Editar Lead';
+          document.getElementById('leadId').value = lead.id;
+          document.getElementById('leadName').value = lead.name || '';
+          document.getElementById('leadCompany').value = lead.company || '';
+          document.getElementById('leadPhone').value = lead.phone || '';
+          document.getElementById('leadChannel').value = lead.channel || 'LinkedIn';
+          document.getElementById('leadStatus').value = lead.status || 'Novo Contato';
+          document.getElementById('leadService').value = lead.service || '';
+          document.getElementById('leadValue').value = lead.value || '';
+          document.getElementById('leadNextDate').value = lead.nextDate || todayISO();
+          document.getElementById('leadNotes').value = lead.notes || '';
+          state.formBant = Array.isArray(lead.bant) ? [...lead.bant] : [];
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'Novo Lead';
+      }
+
+      syncFormBantButtons();
+      document.getElementById('leadModal').classList.add('open');
+    }
+
+    function closeLeadModal() {
+      document.getElementById('leadModal').classList.remove('open');
+    }
+
+    function toggleFormBant(letter) {
+      const idx = state.formBant.indexOf(letter);
+      if (idx >= 0) state.formBant.splice(idx, 1);
+      else state.formBant.push(letter);
+      syncFormBantButtons();
+    }
+
+    function syncFormBantButtons() {
+      document.querySelectorAll('#leadModal .bant-btn').forEach(btn => {
+        btn.classList.toggle('on', state.formBant.includes(btn.dataset.bant));
+      });
+    }
+
+    function saveLead(e) {
+      e.preventDefault();
+      const id = document.getElementById('leadId').value;
+      const payload = {
+        id: id || ('lead_' + Date.now()),
+        name: document.getElementById('leadName').value.trim(),
+        company: document.getElementById('leadCompany').value.trim(),
+        phone: document.getElementById('leadPhone').value.replace(/\D/g, ''),
+        channel: document.getElementById('leadChannel').value,
+        status: document.getElementById('leadStatus').value,
+        service: document.getElementById('leadService').value.trim(),
+        value: Number(document.getElementById('leadValue').value || 0),
+        nextDate: document.getElementById('leadNextDate').value || todayISO(),
+        bant: [...state.formBant],
+        notes: document.getElementById('leadNotes').value.trim()
+      };
+
+      if (!payload.name) return;
+
+      const idx = state.leads.findIndex(l => l.id === payload.id);
+      if (idx >= 0) state.leads[idx] = payload;
+      else state.leads.unshift(payload);
+
+      persist();
+      closeLeadModal();
+      renderAll();
+      showToast('Lead salvo');
+    }
+
+    function formatBRL(num) {
+      return (Number(num) || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        maximumFractionDigits: 0
+      });
+    }
+
+    function renderToday() {
+      const today = todayISO();
+      document.getElementById('topDateBadge').textContent = today.split('-').reverse().join('/');
+
+      const dueLeads = state.leads.filter(l =>
+        l.status !== 'Fechado' && l.status !== 'Perdido' && l.nextDate && l.nextDate <= today
+      );
+      const activeLeads = state.leads.filter(l => l.status !== 'Fechado' && l.status !== 'Perdido');
+      const doneDaily = state.dailyChecklist.filter(x => x.done).length;
+
+      document.getElementById('kpiFollowups').textContent = dueLeads.length;
+      document.getElementById('kpiInvites').textContent = `${state.invitesToday}/15`;
+      document.getElementById('inviteCounterNum').textContent = `${state.invitesToday} / 15`;
+      document.getElementById('kpiActiveLeads').textContent = activeLeads.length;
+      document.getElementById('kpiCheck').textContent = `${doneDaily}/${state.dailyChecklist.length}`;
+
+      const fBox = document.getElementById('todayFollowupsList');
+      if (!dueLeads.length) {
+        fBox.innerHTML = '<div style="font-size: 13px; color: var(--muted);">Nenhum retorno urgente para hoje ou atrasado.</div>';
+      } else {
+        fBox.innerHTML = dueLeads.map(l => {
+          const isOverdue = l.nextDate < today;
+          const waHref = l.phone ? `https://wa.me/55${l.phone}` : '';
+          return `
+            <div class="lead-card ${isOverdue ? 'overdue' : 'today'}" style="margin-bottom: 8px;">
+              <div class="lead-top">
+                <div>
+                  <div class="lead-name">${escapeHtml(l.name)}</div>
+                  <div class="lead-meta">${escapeHtml(l.company || 'Sem empresa')} • ${isOverdue ? 'Atrasado (' + l.nextDate + ')' : 'Hoje'}</div>
+                </div>
+                <span class="status-pill">${escapeHtml(l.status)}</span>
+              </div>
+              ${l.service ? `<div style="font-size: 12px; margin-top: 6px;">${escapeHtml(l.service)}</div>` : ''}
+              <div class="lead-actions">
+                ${waHref ? `<a class="btn btn-sm btn-primary" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+                <button class="btn btn-sm" type="button" onclick="snoozeLead('${l.id}', 7)">+7d</button>
+                <button class="btn btn-sm" type="button" onclick="openLeadModal('${l.id}')">Editar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('dailyChecklist').innerHTML = state.dailyChecklist.map(item => `
+        <label class="check-item">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('daily', '${item.id}')" />
+          <span class="check-text ${item.done ? 'done' : ''}">${escapeHtml(item.text)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('weeklyChecklist').innerHTML = state.weeklyChecklist.map(item => `
+        <label class="check-item">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('weekly', '${item.id}')" />
+          <span class="check-text ${item.done ? 'done' : ''}">${escapeHtml(item.text)}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderLeads() {
+      const fRow = document.getElementById('statusFilters');
+      fRow.innerHTML = STATUS_LIST.map(st => `
+        <button type="button" class="chip ${state.activeStatusFilter === st ? 'active' : ''}" onclick="setStatusFilter('${st}')">${st}</button>
+      `).join('');
+
+      const q = (document.getElementById('leadSearch').value || '').toLowerCase().trim();
+      const today = todayISO();
+
+      const filtered = state.leads.filter(l => {
+        const matchStatus = state.activeStatusFilter === 'Todos' || l.status === state.activeStatusFilter;
+        const hay = `${l.name} ${l.company} ${l.service} ${l.channel} ${l.notes}`.toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      const listEl = document.getElementById('leadsList');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="card" style="text-align: center; color: var(--muted);">Nenhum lead encontrado neste filtro.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(l => {
+        const isClosed = l.status === 'Fechado' || l.status === 'Perdido';
+        const isOverdue = !isClosed && l.nextDate && l.nextDate < today;
+        const isToday = !isClosed && l.nextDate === today;
+        const statusClass = l.status === 'Fechado' ? 'fechado' : (l.status === 'Perdido' ? 'perdido' : '');
+        const bantArr = Array.isArray(l.bant) ? l.bant : [];
+        const waHref = l.phone ? `https://wa.me/55${l.phone}` : '';
+
+        return `
+          <div class="lead-card ${isOverdue ? 'overdue' : (isToday ? 'today' : '')}">
+            <div class="lead-top">
+              <div>
+                <div class="lead-name">${escapeHtml(l.name)}</div>
+                <div class="lead-meta">${escapeHtml(l.company || 'Sem empresa')} • ${escapeHtml(l.channel)}</div>
+              </div>
+              <span class="status-pill ${statusClass}">${escapeHtml(l.status)}</span>
+            </div>
+            <div style="font-size: 13px; margin-top: 6px; font-weight: 500;">
+              ${escapeHtml(l.service || 'Serviço a definir')} ${l.value ? '• ' + formatBRL(l.value) : ''}
+            </div>
+            ${l.nextDate ? `<div class="lead-meta">Próximo retorno: ${l.nextDate}</div>` : ''}
+            ${l.notes ? `<div style="font-size: 12px; color: var(--muted); margin-top: 4px;">${escapeHtml(l.notes)}</div>` : ''}
+            <div class="bant-row">
+              ${['B', 'A', 'N', 'T'].map(letter => `
+                <button type="button" class="bant-btn ${bantArr.includes(letter) ? 'on' : ''}" onclick="toggleLeadBant('${l.id}', '${letter}')">${letter}</button>
+              `).join('')}
+            </div>
+            <div class="lead-actions">
+              ${waHref ? `<a class="btn btn-sm btn-primary" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+              <button class="btn btn-sm" type="button" onclick="snoozeLead('${l.id}', 7)">+7d</button>
+              <button class="btn btn-sm" type="button" onclick="snoozeLead('${l.id}', 30)">+30d</button>
+              <button class="btn btn-sm" type="button" onclick="openLeadModal('${l.id}')">Editar</button>
+              <button class="btn btn-sm btn-danger-soft" type="button" onclick="deleteLead('${l.id}')">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setStatusFilter(st) {
+      state.activeStatusFilter = st;
+      persist();
+      renderLeads();
+    }
+
+    function saveMetrics() {
+      state.metrics.invitesSent = Math.max(0, Number(document.getElementById('wkInvitesSent').value || 0));
+      state.metrics.invitesAccepted = Math.max(0, Number(document.getElementById('wkInvitesAccepted').value || 0));
+      state.metrics.googleReviews = Math.max(0, Number(document.getElementById('wkGoogleReviews').value || 0));
+      state.metrics.postsPublished = Math.max(0, Number(document.getElementById('wkPostsPublished').value || 0));
+      persist();
+      renderMetrics();
+    }
+
+    function renderMetrics() {
+      const closed = state.leads.filter(l => l.status === 'Fechado');
+      const open = state.leads.filter(l => l.status !== 'Fechado' && l.status !== 'Perdido');
+      const closedSum = closed.reduce((acc, l) => acc + (Number(l.value) || 0), 0);
+      const openSum = open.reduce((acc, l) => acc + (Number(l.value) || 0), 0);
+      const rate = state.leads.length ? Math.round((closed.length / state.leads.length) * 100) : 0;
+
+      document.getElementById('metClosedVal').textContent = formatBRL(closedSum);
+      document.getElementById('metClosedCount').textContent = `${closed.length} fechados`;
+      document.getElementById('metPipeVal').textContent = formatBRL(openSum);
+      document.getElementById('metConvRate').textContent = `${rate}%`;
+      document.getElementById('metGoogleReviews').textContent = state.metrics.googleReviews;
+
+      document.getElementById('wkInvitesSent').value = state.metrics.invitesSent;
+      document.getElementById('wkInvitesAccepted').value = state.metrics.invitesAccepted;
+      document.getElementById('wkGoogleReviews').value = state.metrics.googleReviews;
+      document.getElementById('wkPostsPublished').value = state.metrics.postsPublished;
+
+      const alertEl = document.getElementById('linkedinAlertBox');
+      if (state.metrics.invitesSent >= 10) {
+        const accRate = (state.metrics.invitesAccepted / state.metrics.invitesSent) * 100;
+        alertEl.classList.toggle('show', accRate < 20);
+      } else {
+        alertEl.classList.remove('show');
+      }
+
+      const channels = [
+        'LinkedIn',
+        'Google Meu Negócio',
+        'Site / Blog',
+        'Boca a boca / Indicação',
+        'Administradora / Cotação'
+      ];
+      const maxCount = Math.max(1, ...channels.map(c => state.leads.filter(l => l.channel === c).length));
+
+      document.getElementById('channelBars').innerHTML = channels.map(ch => {
+        const count = state.leads.filter(l => l.channel === ch).length;
+        const pct = Math.round((count / maxCount) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${escapeHtml(ch)}</span>
+              <strong>${count}</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderScripts() {
+      document.getElementById('scriptsList').innerHTML = SCRIPTS.map((s, i) => `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">${escapeHtml(s.title)}</h2>
+              <div class="lead-meta">${escapeHtml(s.tag)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-amber" onclick="copyScript(${i})">Copiar</button>
+          </div>
+          <div class="script-body">${escapeHtml(s.body)}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyScript(idx) {
+      const txt = SCRIPTS[idx].body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Script copiado'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Script copiado');
+      }
+    }
+
+    function exportCSV() {
+      const headers = ['id', 'nome', 'empresa', 'telefone', 'canal', 'status', 'servico', 'valor_brl', 'proximo_retorno', 'bant', 'observacoes'];
+      const rows = state.leads.map(l => [
+        l.id,
+        l.name,
+        l.company,
+        l.phone,
+        l.channel,
+        l.status,
+        l.service,
+        l.value || 0,
+        l.nextDate || '',
+        (l.bant || []).join('+'),
+        l.notes || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+
+      const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `delsampa-leads-${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exportado');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `delsampa-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.leads)) {
+            state = { ...defaultState(), ...parsed };
+            persist();
+            renderAll();
+            showToast('Backup restaurado');
+          } else {
+            showToast('Arquivo JSON inválido');
+          }
+        } catch (err) {
+          showToast('Erro ao ler JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderToday();
+      renderLeads();
+      renderMetrics();
+      renderScripts();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
